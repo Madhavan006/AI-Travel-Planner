@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+psycopg2-binary
+aiosqlite
+alembic
+pydantic>=2.10
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+httpx
+google-genai
+redis
+celery
+python-dotenv
+bcrypt
