@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "https://ai-travel-planner-backend.vercel.app/api/$1",
+      "method": "GET",
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/dist/$1/index.html",
+      "method": "GET",
+      "continue": true
+    }
+  ],
+  "env": {
+    "VITE_API_URL": "https://ai-travel-planner-backend.vercel.app/api"
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

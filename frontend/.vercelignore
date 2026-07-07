@@ -1,0 +1,22 @@
+# Vercel ignore file for frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.local
+.env.production.local
+.env.development.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.eslintcache
+.stylelintcache
+.vercel
