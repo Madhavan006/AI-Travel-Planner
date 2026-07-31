@@ -1,20 +1,27 @@
 import json
 from typing import Any, Optional
 
-from google import genai
+from openai import OpenAI
 
 from app.core.config import settings
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
+client = OpenAI(
+    api_key=settings.GROK_API_KEY,
+    base_url="https://api.x.ai/v1",
+)
 
 
 class TravelAssistant:
     def __init__(self):
-        self.model = "gemini-2.0-flash"
+        self.model = "grok-2-1212"
 
     def _generate(self, prompt: str) -> str:
-        response = client.models.generate_content(model=self.model, contents=prompt)
-        return response.text
+        response = client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.7,
+        )
+        return response.choices[0].message.content
 
     def _parse_json(self, text: str) -> Any:
         try:
